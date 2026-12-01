@@ -342,7 +342,7 @@ const TG = { slug:'techniques-graphiques', name:'Techniques graphiques', kind:'B
   place:'Namur, campus des Cadets', bg:'#d70000', fg:'#ffffff', hero:'img/ecole.jpg', slides:true };
 const SLIDES = Array.from({length:10}, (_, i) => `img/etu/etudiant${String(i + 1).padStart(2, '0')}.webp`);
 const CATALOG = [TG, ...['green-pack','jv','transmedia','createch','indiegames','storytelling','photogrammetry'].map(s => BY[s])];
-const state = { track:'tout', kind:'tous' };
+const state = { track:'tout', kind:'tous', campus:'tous' };
 const ADMISSION = { _: { t:'Inscription en ligne sur heaj.be', u:'https://www.heaj.be/fr/sinscrire' }, 'green-pack': { t:'Inscription à la HECh', u:'https://www.hech.be/fr/inscriptions' }, photogrammetry: { t:"Inscription à l'ULB", u:'https://www.ulb.be/fr/programme/certificat-interuniversite-et-haute-ecole-en-photogrammetrie' } };
 
 const card = e => `<a class="card" href="#${e.slug}" style="--c:${e.bg}">
@@ -454,6 +454,7 @@ const PIN = '<svg aria-hidden="true" width="20" height="24" viewBox="0 0 24 28" 
 const mapLink = (c, pin = true) => `<p style="margin:0 0 16px;font-size:18px"><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c.map)}" target="_blank" rel="noopener" title="Ouvrir dans Google Maps" aria-label="${esc(c.addr)}, ouvrir dans Google Maps" style="display:inline-flex;gap:10px;align-items:flex-start;text-decoration:none">${pin ? PIN : ''}<span><span style="text-decoration:underline;text-underline-offset:3px">${esc(c.addr)}</span></span></a></p>`;
 function campus() {
   const all = Object.assign({ 'techniques-graphiques': TG }, BY);
+  const show = id => state.campus === 'tous' || state.campus === id;
   const pic = c => c.img ? `<img src="${c.img}" alt="${esc(c.imgAlt)}" loading="lazy" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block">`
     : `<div class="cond" style="aspect-ratio:4/3;background:#1f1f1f;color:#f1f1f1;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:clamp(40px,5vw,72px);text-transform:uppercase">100 % en ligne</div>`;
   const info = (c, small) => `${c.label ? `<p style="margin:0 0 8px;font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c40000">${esc(c.label)}</p>` : ''}
@@ -467,16 +468,19 @@ function campus() {
   return `<section class="pad" style="background:#000;color:#fff;padding-top:64px;padding-bottom:56px">
     <h1 class="cond" style="margin:0;font-weight:800;text-transform:uppercase;font-size:clamp(30px,5.4vw,84px);line-height:1.1"><svg class="arw" aria-hidden="true" viewBox="0 0 203.4 203.2"><rect x="50.8" y="-.6" width="70" height="172.5" transform="translate(-35.5 85.9) rotate(-45)"/><polygon points="0 132 132.2 132 132.2 0 203.4 .4 203.4 203.2 .6 203.2 0 132"/></svg>Campus <span style="color:#ff2020">ICN</span></h1>
     <p style="margin:24px 0 0;font-size:20px;line-height:1.5;max-width:760px;color:#e6e6e6">Où se donnent les cours du département ICN : trois lieux et une plateforme en ligne.</p>
-    <nav aria-label="Les campus" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:32px">${['cadets','en-ligne','gembloux','ulb'].map(id => CAMPUS.find(c => c.id === id)).map(c => `<a class="chip" style="display:inline-flex;align-items:center;text-decoration:none" href="#${c.id}">${esc(c.chip || c.name.split(' · ')[0])}</a>`).join('')}</nav>
   </section>
-  ${['cadets','en-ligne'].map(id => CAMPUS.find(c => c.id === id)).map((c, i) => `<section id="${c.id}" class="pad band" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;${i % 2 ? 'background:#f2f2f2' : ''}">
+  <div class="filterbar pad">
+    <p class="fb-title"><svg class="fb-arw" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v16M5 12l7 7 7-7"/></svg>Filtrer les campus ci-dessous</p>
+    <div class="filters" role="group" aria-label="Filtrer les campus"><div><span>Lieu</span>${[['tous','Tous'],['cadets','Namur'],['en-ligne','En ligne'],['gembloux','Gembloux'],['ulb','Bruxelles']].map(([v, l]) => `<button type="button" class="chip" data-f="campus" data-v="${v}" aria-pressed="${state.campus === v}">${l}</button>`).join('')}</div></div>
+  </div>
+  ${['cadets','en-ligne'].filter(show).map(id => CAMPUS.find(c => c.id === id)).map((c, i) => `<section id="${c.id}" class="pad band" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;${i % 2 ? 'background:#f2f2f2' : ''}">
     <div style="flex:1 1 420px;${i % 2 ? 'order:2' : ''}">${pic(c)}</div>
     <div style="flex:1 1 460px">${info(c)}</div></section>`).join('')}
-  <section class="pad band" aria-labelledby="t-part">
+  ${['gembloux','ulb'].some(show) ? `<section class="pad band" aria-labelledby="t-part">
     <h2 id="t-part" class="h2">Partenariats</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:48px;margin-top:12px">
-      ${['gembloux','ulb'].map(id => CAMPUS.find(c => c.id === id)).map(c => `<article id="${c.id}" style="display:flex;flex-direction:column;gap:24px">${pic(c)}<div>${info(c, true)}</div></article>`).join('')}
-    </div></section>`;
+      ${['gembloux','ulb'].filter(show).map(id => CAMPUS.find(c => c.id === id)).map(c => `<article id="${c.id}" style="display:flex;flex-direction:column;gap:24px;max-width:720px">${pic(c)}<div>${info(c, true)}</div></article>`).join('')}
+    </div></section>` : ''}`;
 }
 
 // menu : toutes les formations, par rythme
