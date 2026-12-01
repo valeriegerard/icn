@@ -67,7 +67,7 @@ img{max-width:100%}
 .menu li a:hover{padding-left:calc(clamp(16px,4vw,56px) + 14px);color:var(--t)}
 .menu li a b{font-family:'DIN HEAJ',Barlow,sans-serif;font-weight:800;font-size:clamp(22px,2.4vw,32px);text-transform:uppercase;line-height:1.12}
 .menu li a small{font-size:15px;font-weight:600;opacity:.85}
-.sub{display:inline-block;width:.85em;height:.85em;margin-right:.25em;vertical-align:-.05em;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:square;stroke-linejoin:miter}.menu li.opt a b{font-family:Barlow,sans-serif;font-size:clamp(17px,1.6vw,21px);font-weight:500}
+.sub{display:inline-block;width:.75em;height:.75em;margin-right:.4em;vertical-align:-.02em;fill:currentColor}.menu li.opt a b{font-family:Barlow,sans-serif;font-size:clamp(17px,1.6vw,21px);font-weight:500}
 .menu li a[aria-current]{box-shadow:inset 8px 0 0 #fff}
 /* cartes */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px;margin-top:28px}
@@ -500,7 +500,7 @@ function campus() {
 
 // menu : toutes les formations, par rythme
 const menu = document.getElementById('menu'), mbtn = document.querySelector('.menu-btn');
-const SUB = '<svg class="sub" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 2v13h14"/><path d="M13 9l6 6-6 6"/></svg>';
+const SUB = '<svg class="sub" aria-hidden="true" viewBox="0 0 203.4 203.2"><rect x="50.8" y="-.6" width="70" height="172.5" transform="translate(-35.5 85.9) rotate(-45)"/><polygon points="0 132 132.2 132 132.2 0 203.4 .4 203.4 203.2 .6 203.2 0 132"/></svg>';
 const li = (f, cls='', lab='') => `<li class="${cls}"><a href="#${f.slug}" style="--c:${f.bg};--t:${f.fg}"><b>${cls === 'opt' ? SUB : ''}${esc(f.name)}</b><small>${esc(lab || (f.kind + ' · ' + f.place))}</small></a></li>`;
 menu.innerHTML = `<h2>Cours de jour</h2><ul>${li(TG, '', 'Bachelier · 1re année commune, puis 6 options')}${TG_OPTIONS.map(s => li(BY[s], 'opt', 'Option du bachelier en Techniques graphiques')).join('')}${CATALOG.filter(e => e.track === 'jour' && e !== TG).map(e => li(e)).join('')}</ul>
   <h2>Horaire décalé</h2><ul>${CATALOG.filter(e => e.track === 'decale').map(e => li(e)).join('')}</ul>`;
