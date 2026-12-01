@@ -135,6 +135,7 @@ h1 .arw{display:block;margin:0 0 .22em}
 .hero{display:flex;flex-wrap:wrap;align-items:stretch}
 .hero .txt{flex:1 1 520px;padding-top:40px;padding-bottom:56px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;min-height:440px}
 .hero figure{flex:1 1 520px;margin:0;position:relative;min-height:320px}
+.hero-video{background:#000}.hero-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cap{position:absolute;right:0;bottom:0;background:#000;color:#fff;font-size:13px;padding:6px 10px}
 .crumb{font-size:15px;font-weight:500;display:flex;flex-wrap:wrap;gap:6px}
@@ -354,6 +355,10 @@ const BY = Object.fromEntries(DATA.map(f => [f.slug, f]));
 BY['jv'].hideDiploma = true;
 BY['indiegames'].intro.title = 'Indie Games dans les grandes lignes';
 BY['ir'].hero = 'img/etu/ir-hero.webp';
+// Effets spéciaux 3D : le reel Houdini remplace l'image d'en-tête, qui rejoint la galerie
+Object.assign(BY['vfx'], { heroVideo:'sLkEHjKzA50', heroVideoTitle:'Reel Houdini, Effets spéciaux 3D' });
+BY['vfx'].gallery = [...(BY['vfx'].gallery || []), { src: BY['vfx'].hero }];
+BY['vfx'].intro.links = (BY['vfx'].intro.links || []).filter(l => l.label !== 'Reel Houdini');
 BY['com-graph'].menuName = 'Communication graphique pub.';
 BY['createch'].heroDiploma = 'Bachelier en Techniques graphiques';
 BY['green-pack'].hideDiploma = true;
@@ -439,7 +444,7 @@ function formation(f) {
       ${f.hideDiploma ? '' : `<p style="margin:0;font-size:19px;font-weight:600">${esc(f.heroDiploma || (f.tg ? 'Option (Blocs 2 et 3)' : f.diploma))}</p>`}
       <h1 class="cond" style="margin:0;font-weight:800;text-transform:uppercase;font-size:clamp(30px,4.6vw,72px);line-height:1.1">${esc(f.name)}</h1>
     </div>
-    ${f.hero ? `<figure><img src="${esc(f.hero)}" alt="${esc(f.heroAlt)}"><figcaption class="cap">${esc(f.heroCredit)}</figcaption></figure>`
+    ${f.heroVideo ? `<figure class="hero-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(f.heroVideo)}?autoplay=1&mute=1&loop=1&playlist=${esc(f.heroVideo)}&rel=0&modestbranding=1&playsinline=1" title="${esc(f.heroVideoTitle || 'Vidéo')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></figure>` : f.hero ? `<figure><img src="${esc(f.hero)}" alt="${esc(f.heroAlt)}"><figcaption class="cap">${esc(f.heroCredit)}</figcaption></figure>`
       : `<div style="flex:1 1 520px;min-height:320px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18);padding:24px;text-align:center">[Image de travail d'étudiant à fournir]</div>`}
   </section>
   <section class="facts" aria-label="L'essentiel">
