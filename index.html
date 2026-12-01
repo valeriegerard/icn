@@ -364,7 +364,7 @@ BY['green-pack'].place = 'Gembloux, en codiplomation avec la Haute École Charle
 BY['green-pack'].bandPlace = 'Gembloux';
 BY['green-pack'].heroPlace = 'À Gembloux, en codiplomation avec la HECh';
 BY['green-pack'].year.title = 'Où il fait bon apprendre créer et respirer';
-BY['green-pack'].lieu.paras = BY['green-pack'].lieu.paras.map(p => ({ t: p.t.replace(/\s*[-–]\s*Département Technique/, '').replace('à la Haute École Charlemagne', 'à la HECh') }));
+BY['green-pack'].lieu.paras = BY['green-pack'].lieu.paras.map(p => ({ t: p.t.replace(/\s*[-–]\s*Département Technique/, '').replace(/^Inscriptions et cours à la Haute École Charlemagne$/, '') }));
 const TG_OPTIONS = ['vfx','com-graph','anim3d','medea','idd','ir'];
 const TG = { slug:'techniques-graphiques', name:'Techniques graphiques', kind:'Bachelier', track:'jour',
   diploma:'Bachelier · 1re année commune, puis 6 options',
@@ -461,7 +461,7 @@ function formation(f) {
     <ul class="jobs">${(f.debouches || []).map(d => `<li><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p></li>`).join('')}</ul></section>
   <section class="pad band" style="display:flex;flex-wrap:wrap;gap:48px">
     <div style="flex:1 1 420px"><h2 class="h2">${esc(f.materiel.title)}</h2>${ps(f.materiel.paras)}</div>
-    <div style="flex:1 1 420px"><h2 class="h2">${esc(f.lieu.title)}</h2>${linkify(f.slug, ps((f.lieu.paras || []).filter(p => !/Rue Verlaine 9/.test(p.t)).slice(0, 1)))}${CAMPUS.filter(c => c.map && c.slugs.includes(f.slug)).map(c => `<div style="margin-top:18px">${c.site ? `<p style="margin:0 0 6px;font-size:18px;font-weight:600">${esc(c.site)}</p>` : `<p style="margin:0 0 6px;font-size:18px;font-weight:600">${esc(c.name.split(' · ').slice(1).join(' · ') || c.name)}</p>`}${mapLink(c)}</div>`).join('')}<div style="margin-top:18px">${ps((f.lieu.paras || []).filter(p => !/Rue Verlaine 9|\+32 81 62 56 10/.test(p.t)).slice(1))}</div>${CONTACTS[f.slug] ? contactBlock(CONTACTS[f.slug]) : ''}</div>
+    <div style="flex:1 1 420px"><h2 class="h2">${esc(f.lieu.title)}</h2>${linkify(f.slug, ps((f.lieu.paras || []).filter(p => !/Rue Verlaine 9/.test(p.t)).slice(0, 1).filter(p => p.t.trim())))}${CAMPUS.filter(c => c.map && c.slugs.includes(f.slug)).map(c => `<div style="margin-top:18px">${c.site ? `<p style="margin:0 0 6px;font-size:18px;font-weight:600">${esc(c.site)}</p>` : `<p style="margin:0 0 6px;font-size:18px;font-weight:600">${esc(c.name.split(' · ').slice(1).join(' · ') || c.name)}</p>`}${mapLink(c)}</div>`).join('')}<div style="margin-top:18px">${ps((f.lieu.paras || []).filter(p => !/Rue Verlaine 9|\+32 81 62 56 10/.test(p.t)).slice(1))}</div>${CONTACTS[f.slug] ? contactBlock(CONTACTS[f.slug]) : ''}</div>
   </section>
   ${f.secondary ? `<figure style="margin:0;position:relative"><img src="${esc(f.secondary)}" alt="${esc(f.secondaryCaption)}" loading="lazy" style="width:100%;height:clamp(280px,42vw,620px);object-fit:cover;display:block"><figcaption class="cap">${esc(f.secondaryCaption)}</figcaption></figure>` : ''}
   ${others ? `<section class="pad band" style="background:#f2f2f2"><h2 class="h2">Pas sûr·e de ton choix ?</h2><p class="p">La HEAJ a d'autres formations qui pourraient te correspondre.</p>
@@ -493,7 +493,7 @@ const contactBlock = c => `<div style="margin-top:18px;display:flex;flex-directi
   ${c.more ? `<a class="btn btn-red" href="${esc(c.more.url)}" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:8px">${esc(c.more.label)} ↗</a>` : ''}
 </div>`;
 const PEDAGO_IMG = { 'green-pack': { src:'img/green-pack-atelier.webp', alt:"Deux étudiants de Green Packaging Design examinent des flacons pendant le point de mi-parcours des projets d'atelier" } };
-const LINKS = { 'green-pack': [{ text:'Inscriptions et cours à la HECh', url:'https://www.hech.be/fr/inscriptions' }] };
+const LINKS = { 'green-pack': [{ text:'HECh', url:'https://www.hech.be/fr/inscriptions' }] };
 const linkify = (slug, html) => (LINKS[slug] || []).reduce((h, l) => h.replace(esc(l.text), `<a href="${esc(l.url)}" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">${esc(l.text)}</a>`), html);
 const PIN = '<svg aria-hidden="true" width="20" height="24" viewBox="0 0 24 28" style="flex:none;margin-top:1px"><path fill="#d70000" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.2 12 28 12 28s12-7.8 12-16.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.5" r="4.3" fill="#fff"/></svg>';
 const mapLink = (c, pin = true) => `<p style="margin:0 0 16px;font-size:18px"><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c.map)}" target="_blank" rel="noopener" title="Ouvrir dans Google Maps" aria-label="${esc(c.addr)}, ouvrir dans Google Maps" style="display:inline-flex;gap:10px;align-items:flex-start;text-decoration:none">${pin ? PIN : ''}<span><span style="text-decoration:underline;text-underline-offset:3px">${esc(c.addr)}</span></span></a></p>`;
