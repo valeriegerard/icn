@@ -471,9 +471,9 @@ function campus() {
       ${c.site ? `<p style="margin:0 0 6px;font-size:19px;font-weight:600">${esc(c.site)}</p>` : ''}
       ${c.map ? mapLink(c, false) : `<p style="margin:0 0 16px;font-size:19px;font-weight:600">${esc(c.addr)}</p>`}
       <p class="p">${(c.links || []).reduce((h, l) => h.replace(esc(l.text), `<a href="#${l.slug}" style="text-decoration:underline;text-underline-offset:3px">${esc(l.text)}</a>`), esc(c.txt))}</p>
-      ${c.cta ? `<a class="btn btn-red" href="${esc(c.cta.url)}" target="_blank" rel="noopener" style="margin-top:4px">${esc(c.cta.label)} ↗</a>` : ''}
       <p style="margin:22px 0 10px;font-size:14px;font-weight:600;color:#4a4a4a">Formations sur ce site</p>
-      <div style="display:flex;flex-wrap:wrap;gap:8px">${c.slugs.map(s => all[s]).map(f => `<a href="#${f.slug}" style="text-decoration:none;background:${f.bg};color:${f.fg};padding:9px 12px;font-weight:600;font-size:15px">${esc(f.name)}</a>`).join('')}</div>`;
+      <div style="display:flex;flex-wrap:wrap;gap:8px">${c.slugs.map(s => all[s]).map(f => `<a href="#${f.slug}" style="text-decoration:none;background:${f.bg};color:${f.fg};padding:9px 12px;font-weight:600;font-size:15px">${esc(f.name)}</a>`).join('')}</div>
+      ${c.cta ? `<a href="${esc(c.cta.url)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;text-decoration:none;background:#d70000;color:#fff;padding:9px 12px;font-weight:600;font-size:15px">${esc(c.cta.label)} ↗</a>` : ''}`;
   return `<section class="pad" style="background:#000;color:#fff;padding-top:64px;padding-bottom:56px">
     <h1 class="cond" style="margin:0;font-weight:800;text-transform:uppercase;font-size:clamp(30px,5.4vw,84px);line-height:1.1">Campus <span style="color:#ff2020">ICN</span></h1>
     <p style="margin:24px 0 0;font-size:20px;line-height:1.5;max-width:760px;color:#e6e6e6">Où se donnent les cours du département ICN : trois lieux et une plateforme en ligne.</p>
