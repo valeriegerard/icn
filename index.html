@@ -359,6 +359,7 @@ BY['ir'].hero = 'img/etu/ir-hero.webp';
 Object.assign(BY['vfx'], { heroVideo:'sLkEHjKzA50', heroVideoTitle:'Reel Houdini, Effets spéciaux 3D' });
 BY['vfx'].gallery = [...(BY['vfx'].gallery || []), { src: BY['vfx'].hero }];
 BY['vfx'].intro.links = (BY['vfx'].intro.links || []).filter(l => l.label !== 'Reel Houdini');
+BY['vfx'].intro.links.forEach(l => { if (l.label === 'Voir nos films') l.label = 'Nos films sur YouTube'; });
 BY['com-graph'].menuName = 'Communication graphique pub.';
 BY['createch'].heroDiploma = 'Bachelier en Techniques graphiques';
 BY['green-pack'].hideDiploma = true;
