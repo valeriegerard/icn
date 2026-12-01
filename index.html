@@ -357,7 +357,7 @@ BY['green-pack'].place = 'Gembloux, en codiplomation avec la Haute École Charle
 BY['green-pack'].bandPlace = 'HECh, Gembloux';
 BY['green-pack'].heroPlace = 'À Gembloux, en codiplomation avec la HECh';
 BY['green-pack'].year.title = 'Où il fait bon apprendre créer et respirer';
-BY['green-pack'].lieu.paras = BY['green-pack'].lieu.paras.map(p => ({ t: p.t.replace(/\s*[-–]\s*Département Technique/, '') }));
+BY['green-pack'].lieu.paras = BY['green-pack'].lieu.paras.map(p => ({ t: p.t.replace(/\s*[-–]\s*Département Technique/, '').replace('à la Haute École Charlemagne', 'à la HECh') }));
 const TG_OPTIONS = ['vfx','com-graph','anim3d','medea','idd','ir'];
 const TG = { slug:'techniques-graphiques', name:'Techniques graphiques', kind:'Bachelier', track:'jour',
   diploma:'Bachelier · 1re année commune, puis 6 options',
@@ -470,7 +470,7 @@ const contactBlock = c => `<div style="margin-top:18px;display:flex;flex-directi
   ${c.more ? `<a class="btn btn-red" href="${esc(c.more.url)}" target="_blank" rel="noopener" style="align-self:flex-start;margin-top:8px">${esc(c.more.label)} ↗</a>` : ''}
 </div>`;
 const PEDAGO_IMG = { 'green-pack': { src:'img/green-pack-atelier.webp', alt:"Deux étudiants de Green Packaging Design examinent des flacons pendant le point de mi-parcours des projets d'atelier" } };
-const LINKS = { 'green-pack': [{ text:'Inscriptions et cours à la Haute École Charlemagne', url:'https://www.hech.be/fr/inscriptions' }] };
+const LINKS = { 'green-pack': [{ text:'Inscriptions et cours à la HECh', url:'https://www.hech.be/fr/inscriptions' }] };
 const linkify = (slug, html) => (LINKS[slug] || []).reduce((h, l) => h.replace(esc(l.text), `<a href="${esc(l.url)}" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">${esc(l.text)}</a>`), html);
 const PIN = '<svg aria-hidden="true" width="20" height="24" viewBox="0 0 24 28" style="flex:none;margin-top:1px"><path fill="#d70000" d="M12 0C5.4 0 0 5.2 0 11.7 0 20.2 12 28 12 28s12-7.8 12-16.3C24 5.2 18.6 0 12 0z"/><circle cx="12" cy="11.5" r="4.3" fill="#fff"/></svg>';
 const mapLink = (c, pin = true) => `<p style="margin:0 0 16px;font-size:18px"><a href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(c.map)}" target="_blank" rel="noopener" title="Ouvrir dans Google Maps" aria-label="${esc(c.addr)}, ouvrir dans Google Maps" style="display:inline-flex;gap:10px;align-items:flex-start;text-decoration:none">${pin ? PIN : ''}<span><span style="text-decoration:underline;text-underline-offset:3px">${esc(c.addr)}</span></span></a></p>`;
