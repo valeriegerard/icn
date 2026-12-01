@@ -328,6 +328,7 @@ const BY = Object.fromEntries(DATA.map(f => [f.slug, f]));
 BY['createch'].thumb = 'img/etu/createch-vignette.webp';
 BY['vfx'].bg = '#f26532';  // orange officiel icn.heaj.be
 BY['green-pack'].place = 'Gembloux, en codiplomation avec la Haute École Charlemagne';
+BY['green-pack'].heroPlace = 'À Gembloux, en codiplomation avec la Haute École Charlemagne';
 BY['green-pack'].year.title = 'Où il fait bon apprendre créer et respirer';
 BY['green-pack'].lieu.paras = BY['green-pack'].lieu.paras.map(p => ({ t: p.t.replace(/\s*[-–]\s*Département Technique/, '') }));
 const TG_OPTIONS = ['vfx','com-graph','anim3d','medea','idd','ir'];
@@ -376,7 +377,7 @@ function formation(f) {
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:auto"><span style="border:2px solid currentColor;padding:4px 10px;font-weight:600;font-size:14px">${esc(f.trackLabel)}</span><span style="border:2px solid currentColor;padding:4px 10px;font-weight:600;font-size:14px">${esc(f.kind)}</span></div>
       <p style="margin:0;font-size:19px;font-weight:600">${esc(f.diploma)}</p>
       <h1 class="cond" style="margin:0;font-weight:800;text-transform:uppercase;font-size:clamp(30px,4.6vw,72px);line-height:1.1">${esc(f.name)}</h1>
-      <p style="margin:0;font-size:17px">${esc(f.place)}</p>
+      <p style="margin:0;font-size:17px">${esc(f.heroPlace || f.place)}</p>
     </div>
     ${f.hero ? `<figure><img src="${esc(f.hero)}" alt="${esc(f.heroAlt)}"><figcaption class="cap">${esc(f.heroCredit)}</figcaption></figure>`
       : `<div style="flex:1 1 520px;min-height:320px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18);padding:24px;text-align:center">[Image de travail d'étudiant à fournir]</div>`}
