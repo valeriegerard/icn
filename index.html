@@ -89,6 +89,7 @@ img{max-width:100%}
 .card .place{margin:auto 0 0;padding-top:8px;font-size:14px;opacity:.8}
 .filterbar{background:#1d1d1d;color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:16px 40px;padding-top:22px;padding-bottom:22px;border-bottom:6px solid #d70000}
 .fb-title{margin:0;display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px}
+.fb-brand{width:30px;height:30px;fill:#e30613;flex:none}
 .fb-arw{width:26px;height:26px;fill:none;stroke:#e30613;stroke-width:3.2;stroke-linecap:square;flex:none}
 .filters{display:flex;flex-wrap:wrap;gap:16px 28px}
 .filters div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -367,11 +368,11 @@ function home() {
   const chips = (key, opts) => opts.map(([v, l]) => `<button type="button" class="chip" data-f="${key}" data-v="${v}" aria-pressed="${state[key] === v}">${l}</button>`).join('');
   const showJ = state.track !== 'decale' && jour.length, showD = state.track !== 'jour' && dec.length;
   return `<section class="pad" style="background:#000;color:#fff;padding-top:72px;padding-bottom:64px">
-    <h1 class="cond" style="margin:0;font-weight:800;text-transform:uppercase;font-size:clamp(30px,5.4vw,84px);line-height:1.1;max-width:1300px"><svg class="arw" aria-hidden="true" viewBox="0 0 203.4 203.2"><rect x="50.8" y="-.6" width="70" height="172.5" transform="translate(-35.5 85.9) rotate(-45)"/><polygon points="0 132 132.2 132 132.2 0 203.4 .4 203.4 203.2 .6 203.2 0 132"/></svg><span style="color:#ff2020">I</span>ndustries <span style="color:#ff2020">C</span>réatives<br>&amp; <span style="color:#ff2020">N</span>umériques</h1>
+    <h1 class="cond" style="margin:0;font-weight:800;text-transform:uppercase;font-size:clamp(30px,5.4vw,84px);line-height:1.1;max-width:1300px"><span style="color:#ff2020">I</span>ndustries <span style="color:#ff2020">C</span>réatives<br>&amp; <span style="color:#ff2020">N</span>umériques</h1>
     <p style="margin:28px 0 0;font-size:20px;line-height:1.5;max-width:760px;color:#e6e6e6"><strong style="color:#fff">Découvrez les études du département ICN.</strong> Bacheliers, masters et certificat en image, animation, jeu vidéo, design et narration. En journée ou en horaire décalé, à Namur, Gembloux, Bruxelles ou en ligne.</p>
   </section>
   <div class="filterbar pad">
-    <p class="fb-title"><svg class="fb-arw" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v16M5 12l7 7 7-7"/></svg>Filtrer les formations</p>
+    <p class="fb-title"><svg class="fb-brand" aria-hidden="true" viewBox="0 0 203.4 203.2"><rect x="50.8" y="-.6" width="70" height="172.5" transform="translate(-35.5 85.9) rotate(-45)"/><polygon points="0 132 132.2 132 132.2 0 203.4 .4 203.4 203.2 .6 203.2 0 132"/></svg>Filtrer les formations</p>
     <div class="filters" role="group" aria-label="Filtrer les formations">
       <div><span>Rythme</span>${chips('track', [['tout','Tous'],['jour','Cours de jour'],['decale','Horaire décalé']])}</div>
       <div><span>Diplôme</span>${chips('kind', [['tous','Tous'],['Bachelier','Bachelier'],['Master','Master'],['Certificat','Certificat']])}</div>
