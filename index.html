@@ -76,7 +76,9 @@ img{max-width:100%}
 .dark .card{background:#1d1d1d;border-color:#1d1d1d;color:#fff}.dark .card:hover{color:#fff}
 .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}
 .slides img.on{opacity:1}
-.foot{flex-direction:column;align-items:stretch!important;gap:12px!important}.foot-top,.foot-bot{display:flex;flex-wrap:wrap;gap:20px 28px;justify-content:space-between;align-items:flex-start}.foot-bot{align-items:flex-end;justify-content:flex-end}
+.foot{flex-direction:column;align-items:stretch!important;gap:12px!important}.foot-top,.foot-bot{display:flex;flex-wrap:wrap;gap:20px 28px;justify-content:space-between;align-items:center}.foot-bot{align-items:flex-end}
+.mail-m{display:none!important}
+@media (max-width:760px){.mail-m{display:inline-flex!important}.mail-d{display:none!important}}
 .foot .fwb{display:inline-block;line-height:0}.foot .fwb img{height:40px;width:auto;display:block;opacity:.9;transition:opacity .2s}.foot .fwb:hover img{opacity:1}
 .card .pic{position:relative;aspect-ratio:16/9;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .card .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -159,11 +161,12 @@ h1 .arw{display:block;margin:0 0 .22em}
   <div class="foot-top">
     <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px">
       <p class="cond" style="margin:0;font-weight:800;font-size:36px;text-transform:uppercase">Une question ?</p>
-      <a class="btn btn-red" style="font-family:Barlow,sans-serif;text-transform:none;font-weight:600;font-size:17px" href="mailto:question@heaj.be">question@heaj.be</a>
+      <a class="btn btn-red mail-m" style="font-family:Barlow,sans-serif;text-transform:none;font-weight:600;font-size:17px" href="mailto:question@heaj.be">question@heaj.be</a>
     </div>
     <a class="fwb" href="https://www.federation-wallonie-bruxelles.be" title="Fédération Wallonie-Bruxelles"><img src="img/logo-fwb.svg" alt="Fédération Wallonie-Bruxelles" width="176" height="40"></a>
   </div>
   <div class="foot-bot">
+    <a class="btn btn-red mail-d" style="font-family:Barlow,sans-serif;text-transform:none;font-weight:600;font-size:17px" href="mailto:question@heaj.be">question@heaj.be</a>
     <nav aria-label="Liens utiles">
       <a href="https://www.instagram.com/HEAJofficiel/">Instagram</a><a href="https://www.facebook.com/HEAJofficiel">Facebook</a>
       <a class="muted" href="https://www.heaj.be">Mentions légales</a><a class="muted" href="https://www.heaj.be">Confidentialité</a><a class="muted" href="https://www.heaj.be">Accessibilité</a>
