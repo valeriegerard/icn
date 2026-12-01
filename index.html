@@ -474,7 +474,7 @@ function formation(f) {
   <section class="pad band" style="background:#000;color:#fff;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
     ${f.tg ? `<div style="flex:1 1 380px;position:relative"><div aria-hidden="true" style="position:absolute;inset:20px -20px -20px 20px;background:${f.bg}"></div><img src="img/ecole.jpg" alt="Vue aérienne du campus des Cadets à Namur, au bord de la Meuse" loading="lazy" style="position:relative;width:100%;aspect-ratio:4/3;object-fit:cover;display:block"></div>` : ''}
     <div style="flex:2 1 480px"><h2 class="h2">${esc(f.year.title)}</h2>${ps(f.year.paras, 'style="color:#e6e6e6"')}
-      ${f.tg ? `<a href="#techniques-graphiques" style="display:inline-block;margin-top:8px;color:#fff;font-weight:600;font-size:17px">Voir les autres options du bachelier en Techniques graphiques</a>` : ''}</div>
+      ${f.tg ? `<a href="#techniques-graphiques" style="display:inline-block;margin-top:8px;color:#fff;font-weight:600;font-size:17px">${SUB}Voir les autres options</a>` : ''}</div>
   </section>
   ${PEDAGO_IMG[f.slug] ? `<section class="pad band" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start">
     <figure style="flex:0 1 440px;margin:0"><img src="${esc(PEDAGO_IMG[f.slug].src)}" alt="${esc(PEDAGO_IMG[f.slug].alt)}" loading="lazy" style="width:100%;height:auto;display:block"></figure>
