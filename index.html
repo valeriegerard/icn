@@ -136,6 +136,7 @@ h1 .arw{display:block;margin:0 0 .22em}
 .hero .txt{flex:1 1 520px;padding-top:40px;padding-bottom:56px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;min-height:440px}
 .hero figure{flex:1 1 520px;margin:0;position:relative;min-height:320px}
 .hero-video{background:#000}.hero-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.hv-play{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 20px 12px 12px;background:#000;color:#fff;font-weight:700;font-size:15px;text-decoration:none;min-height:44px}.hv-play:hover .hv-ico,.hv-play:focus-visible .hv-ico{background:#fff;color:#000}.hv-ico{display:grid;place-items:center;width:40px;height:40px;background:#f26532;color:#fff}
 .hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cap{position:absolute;right:0;bottom:0;background:#000;color:#fff;font-size:13px;padding:6px 10px}
 .crumb{font-size:15px;font-weight:500;display:flex;flex-wrap:wrap;gap:6px}
@@ -356,7 +357,7 @@ BY['jv'].hideDiploma = true;
 BY['indiegames'].intro.title = 'Indie Games dans les grandes lignes';
 BY['ir'].hero = 'img/etu/ir-hero.webp';
 // Effets spéciaux 3D : le reel Houdini remplace l'image d'en-tête, qui rejoint la galerie
-Object.assign(BY['vfx'], { heroVideo:'sLkEHjKzA50', heroVideoTitle:'Reel Houdini, Effets spéciaux 3D' });
+Object.assign(BY['vfx'], { heroVideo:'sLkEHjKzA50', heroVideoTitle:'Voir le reel Houdini' });
 BY['vfx'].gallery = [...(BY['vfx'].gallery || []), { src: BY['vfx'].hero }];
 BY['vfx'].intro.links = (BY['vfx'].intro.links || []).filter(l => l.label !== 'Reel Houdini');
 BY['vfx'].intro.links.forEach(l => { if (l.label === 'Voir nos films') l.label = 'Nos films sur YouTube'; });
@@ -386,6 +387,13 @@ const TG = { slug:'techniques-graphiques', name:'Techniques graphiques', kind:'B
 const SLIDES = Array.from({length:10}, (_, i) => `img/etu/etudiant${String(i + 1).padStart(2, '0')}.webp`);
 const CATALOG = [TG, ...['green-pack','jv','transmedia','createch','indiegames','storytelling','photogrammetry'].map(s => BY[s])];
 const state = { track:'tout', kind:'tous', campus:'tous' };
+document.addEventListener('click', e => {
+  const a = e.target.closest('.hv-play'); if (!a) return;
+  if (window.self !== window.top) return; // dans l'artefact (iframe sandbox) : YouTube s'ouvre dans un nouvel onglet
+  e.preventDefault();
+  const fig = a.closest('.hero-video'), id = fig.dataset.yt;
+  fig.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="Reel Houdini" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+});
 // Aperçu campus (page Études) : ouvre la page Campus filtrée sur le lieu choisi
 document.addEventListener('click', e => { const a = e.target.closest('a[data-campus]'); if (a) state.campus = a.dataset.campus; }, true);
 const ADMISSION = { _: { t:'HEAJ', u:'https://www.heaj.be/fr/sinscrire' }, 'green-pack': { t:'HECh', u:'https://www.hech.be/fr/inscriptions' }, photogrammetry: { t:'ULB', u:'https://www.ulb.be/fr/programme/certificat-interuniversite-et-haute-ecole-en-photogrammetrie' } };
@@ -445,7 +453,7 @@ function formation(f) {
       ${f.hideDiploma ? '' : `<p style="margin:0;font-size:19px;font-weight:600">${esc(f.heroDiploma || (f.tg ? 'Option (Blocs 2 et 3)' : f.diploma))}</p>`}
       <h1 class="cond" style="margin:0;font-weight:800;text-transform:uppercase;font-size:clamp(30px,4.6vw,72px);line-height:1.1">${esc(f.name)}</h1>
     </div>
-    ${f.heroVideo ? `<figure class="hero-video"><iframe src="https://www.youtube-nocookie.com/embed/${esc(f.heroVideo)}?autoplay=1&mute=1&loop=1&playlist=${esc(f.heroVideo)}&rel=0&modestbranding=1&playsinline=1" title="${esc(f.heroVideoTitle || 'Vidéo')}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></figure>` : f.hero ? `<figure><img src="${esc(f.hero)}" alt="${esc(f.heroAlt)}"><figcaption class="cap">${esc(f.heroCredit)}</figcaption></figure>`
+    ${f.heroVideo ? `<figure class="hero-video" data-yt="${esc(f.heroVideo)}"><img src="${esc(f.hero)}" alt="${esc(f.heroAlt)}"><a class="hv-play" href="https://www.youtube.com/watch?v=${esc(f.heroVideo)}" target="_blank" rel="noopener"><span class="hv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span>${esc(f.heroVideoTitle || 'Lire la vidéo')}</a></figure>` : f.hero ? `<figure><img src="${esc(f.hero)}" alt="${esc(f.heroAlt)}"><figcaption class="cap">${esc(f.heroCredit)}</figcaption></figure>`
       : `<div style="flex:1 1 520px;min-height:320px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18);padding:24px;text-align:center">[Image de travail d'étudiant à fournir]</div>`}
   </section>
   <section class="facts" aria-label="L'essentiel">
