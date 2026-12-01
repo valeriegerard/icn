@@ -50,11 +50,12 @@ img{max-width:100%}
 .menu-btn[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .menu{position:fixed;inset:0;z-index:40;background:#000;color:#fff;overflow-y:auto;padding-top:120px;padding-bottom:48px;display:none}
 .menu.open{display:block}
+.menu.pad{padding-left:0;padding-right:0}.menu h2{padding:0 clamp(16px,4vw,56px)}
 .menu h2{margin:28px 0 10px;font-size:15px;color:#bdbdbd;font-weight:600}
 .menu h2:first-child{margin-top:0}
-.menu ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.menu li a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;text-decoration:none;background:var(--c);color:var(--t);padding:14px clamp(16px,2vw,28px);transition:padding-left .2s}
-.menu li a:hover{padding-left:clamp(28px,3vw,44px);color:var(--t)}
+.menu ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.menu li a{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;text-decoration:none;background:var(--c);color:var(--t);padding:14px clamp(16px,4vw,56px);transition:padding-left .2s}
+.menu li a:hover{padding-left:calc(clamp(16px,4vw,56px) + 14px);color:var(--t)}
 .menu li a b{font-family:'DIN HEAJ',Barlow,sans-serif;font-weight:800;font-size:clamp(26px,3vw,40px);text-transform:uppercase;line-height:1.12}
 .menu li a small{font-size:15px;font-weight:600;opacity:.85}
 .sub{display:inline-block;width:.85em;height:.85em;margin-right:.25em;vertical-align:-.05em;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:square;stroke-linejoin:miter}.menu li.opt a b{font-family:Barlow,sans-serif;font-size:clamp(18px,1.8vw,24px);font-weight:500}
