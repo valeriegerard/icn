@@ -408,7 +408,6 @@ function formation(f) {
       <div style="margin-top:auto" aria-hidden="true"></div>
       ${f.hideDiploma ? '' : `<p style="margin:0;font-size:19px;font-weight:600">${esc(f.heroDiploma || f.diploma)}</p>`}
       <h1 class="cond" style="margin:0;font-weight:800;text-transform:uppercase;font-size:clamp(30px,4.6vw,72px);line-height:1.1">${esc(f.name)}</h1>
-      <p style="margin:0;font-size:17px">${esc(f.heroPlace || f.place)}</p>
     </div>
     ${f.hero ? `<figure><img src="${esc(f.hero)}" alt="${esc(f.heroAlt)}"><figcaption class="cap">${esc(f.heroCredit)}</figcaption></figure>`
       : `<div style="flex:1 1 520px;min-height:320px;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.18);padding:24px;text-align:center">[Image de travail d'étudiant à fournir]</div>`}
