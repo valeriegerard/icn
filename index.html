@@ -366,7 +366,7 @@ const TG = { slug:'techniques-graphiques', name:'Techniques graphiques', kind:'B
 const SLIDES = Array.from({length:10}, (_, i) => `img/etu/etudiant${String(i + 1).padStart(2, '0')}.webp`);
 const CATALOG = [TG, ...['green-pack','jv','transmedia','createch','indiegames','storytelling','photogrammetry'].map(s => BY[s])];
 const state = { track:'tout', kind:'tous', campus:'tous' };
-const ADMISSION = { _: { t:'Inscription en ligne sur heaj.be', u:'https://www.heaj.be/fr/sinscrire' }, 'green-pack': { t:'Inscription à la HECh', u:'https://www.hech.be/fr/inscriptions' }, photogrammetry: { t:"Inscription à l'ULB", u:'https://www.ulb.be/fr/programme/certificat-interuniversite-et-haute-ecole-en-photogrammetrie' } };
+const ADMISSION = { _: { t:'Inscription en ligne sur heaj.be', u:'https://www.heaj.be/fr/sinscrire' }, 'green-pack': { t:'HECh', u:'https://www.hech.be/fr/inscriptions' }, photogrammetry: { t:"Inscription à l'ULB", u:'https://www.ulb.be/fr/programme/certificat-interuniversite-et-haute-ecole-en-photogrammetrie' } };
 
 const card = e => `<a class="card" href="#${e.slug}" style="--c:${e.bg}">
   <div class="pic" style="background:${e.bg}">
