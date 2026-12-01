@@ -365,7 +365,7 @@ const card = e => `<a class="card" href="#${e.slug}" style="--c:${e.bg}">
     ${e.slides ? `<div class="slides" style="position:absolute;inset:0">${SLIDES.map((u,i) => `<img src="${u}" alt="" loading="lazy"${i ? '' : ' class="on"'}>`).join('')}</div>` : (e.thumb || e.hero) ? `<img src="${esc(e.thumb || e.hero)}" alt="" loading="lazy">` : `<span class="cond" style="font-weight:800;font-size:52px;text-transform:uppercase;color:${e.fg}">${esc(e.name)}</span>`}
     <div class="tags">${e.kind.split(' + ').map(k => `<span class="tag" style="background:${e.bg};color:${e.fg}">${esc(k)}</span>`).join('')}</div>
   </div>
-  <div class="body"><h3>${esc(e.name)}</h3><p class="dip">${esc(e.diploma)}</p><p class="pitch">${esc(e.pitch)}</p><p class="place">${esc(e.place)}</p></div></a>`;
+  <div class="body"><h3>${esc(e.name)}</h3><p class="dip">${esc(e.diploma)}</p><p class="pitch">${esc(e.pitch)}</p><p class="place">${esc(/^(Namur|Gembloux|Bruxelles)/.test(e.place) ? 'À ' + e.place : e.place)}</p></div></a>`;
 
 function home() {
   const ok = e => state.kind === 'tous' || e.kind.includes(state.kind);
