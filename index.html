@@ -141,6 +141,7 @@ h1 .arw{display:block;margin:0 0 .22em}
 .cap{position:absolute;right:0;bottom:0;background:#000;color:#fff;font-size:13px;padding:6px 10px}
 .crumb{font-size:15px;font-weight:500;display:flex;flex-wrap:wrap;gap:6px}
 .crumb a:hover{color:inherit;font-weight:700}
+.facts .m-only{display:none;text-decoration:none}@media (max-width:760px){.facts .d-only{display:none}.facts .m-only{display:inline}}
 .facts{background:#000;color:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
 .facts div{padding:22px clamp(16px,2vw,32px)}.facts small{font-size:13px;color:#bdbdbd}.facts p{margin:4px 0 0;font-weight:600;font-size:17px}
 @media (max-width:760px){.facts{grid-template-columns:repeat(4,auto);justify-content:space-between}.facts div:nth-child(2) p{white-space:nowrap}.facts div{padding:14px 8px}.facts div:first-child{padding-left:16px}.facts small{font-size:11px}.facts p{font-size:14px;line-height:1.25;overflow-wrap:anywhere}}
@@ -460,7 +461,7 @@ function formation(f) {
   </section>
   <section class="facts" aria-label="L'essentiel">
     <div><small>Diplôme</small><p>${esc(f.kind)}</p></div><div><small>Rythme</small><p>${esc(f.trackLabel)}</p></div>
-    <div><small>Lieu</small><p>${(() => { const t = f.bandPlace || (/^Namur\b/.test(f.place) ? 'Namur' : f.place); const c = /^Namur/.test(t) ? 'cadets' : /^Gembloux/.test(t) ? 'gembloux' : /^Bruxelles/.test(t) ? 'tous' : /ligne/.test(t) ? 'en-ligne' : 'tous'; return `<a href="#campus" data-campus="${c}" style="color:#fff">${esc(t)}</a>`; })()}</p></div><div><small>Inscription</small><p><a href="${esc((ADMISSION[f.slug] || ADMISSION._).u)}" style="color:#fff">${esc((ADMISSION[f.slug] || ADMISSION._).t)}</a></p></div>
+    <div><small>Lieu</small><p>${(() => { const t = f.bandPlace || (/^Namur\b/.test(f.place) ? 'Namur' : f.place); const c = /^Namur/.test(t) ? 'cadets' : /^Gembloux/.test(t) ? 'gembloux' : /^Bruxelles/.test(t) ? 'tous' : /ligne/.test(t) ? 'en-ligne' : 'tous'; return `<a href="#campus" data-campus="${c}" style="color:#fff">${esc(t).replace(/^Bruxelles/, '<span class="d-only">Bruxelles</span><abbr class="m-only" title="Bruxelles">BXL</abbr>')}</a>`; })()}</p></div><div><small>Inscription</small><p><a href="${esc((ADMISSION[f.slug] || ADMISSION._).u)}" style="color:#fff">${esc((ADMISSION[f.slug] || ADMISSION._).t)}</a></p></div>
   </section>
   <section class="pad band" style="display:flex;flex-wrap:wrap;gap:48px${(f.gallery || []).length ? ';padding-bottom:32px' : ''}">
     <div style="flex:3 1 560px"><h2 class="h2">${esc(f.intro.title)}</h2>${ps(f.intro.paras)}
