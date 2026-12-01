@@ -470,8 +470,8 @@ function campus() {
     <p style="margin:24px 0 0;font-size:20px;line-height:1.5;max-width:760px;color:#e6e6e6">Où se donnent les cours du département ICN : trois lieux et une plateforme en ligne.</p>
   </section>
   <div class="filterbar pad">
-    <p class="fb-title"><svg class="fb-arw" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v16M5 12l7 7 7-7"/></svg>Filtrer les campus ci-dessous</p>
-    <div class="filters" role="group" aria-label="Filtrer les campus"><div><span>Lieu</span>${[['tous','Tous'],['cadets','Namur'],['en-ligne','En ligne'],['gembloux','Gembloux'],['ulb','Bruxelles']].map(([v, l]) => `<button type="button" class="chip" data-f="campus" data-v="${v}" aria-pressed="${state.campus === v}">${l}</button>`).join('')}</div></div>
+    <p class="fb-title"><svg class="fb-arw" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v16M5 12l7 7 7-7"/></svg>Filtrer les lieux</p>
+    <div class="filters" role="group" aria-label="Filtrer les lieux"><div>${[['tous','Tous'],['cadets','Namur'],['en-ligne','En ligne'],['gembloux','Gembloux'],['ulb','Bruxelles']].map(([v, l]) => `<button type="button" class="chip" data-f="campus" data-v="${v}" aria-pressed="${state.campus === v}">${l}</button>`).join('')}</div></div>
   </div>
   ${['cadets','en-ligne'].filter(show).map(id => CAMPUS.find(c => c.id === id)).map((c, i) => `<section id="${c.id}" class="pad band" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;${i % 2 ? 'background:#f2f2f2' : ''}">
     <div style="flex:1 1 420px;${i % 2 ? 'order:2' : ''}">${pic(c)}</div>
