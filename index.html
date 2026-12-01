@@ -41,6 +41,15 @@ img{max-width:100%}
 .stick{position:sticky;top:0;z-index:50}
 .top{background:#000;color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
 .top a{text-decoration:none;color:#fff}
+.brandwrap{display:flex;align-items:center;gap:14px}
+.dept{position:relative}
+.dept-btn{display:flex;align-items:center;gap:8px;background:none;border:0;padding:8px 0;cursor:pointer;font:700 15px Barlow,sans-serif;color:#e30613}
+.dept-btn svg{width:12px;height:8px;fill:none;stroke:#fff;stroke-width:2.2;transition:transform .2s}
+.dept-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.dept-list{position:absolute;top:100%;left:0;z-index:60;list-style:none;margin:6px 0 0;padding:6px 0;min-width:280px;background:#1d1d1d;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.dept-list a{display:block;padding:12px 18px;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.dept-list a:hover{background:#2c2c2c}
+.dept-list a[aria-current]{box-shadow:inset 4px 0 0 #e30613}
 .brand{display:flex;align-items:center;gap:14px}.brand img{height:32px;width:auto}
 .brand span{font-family:Barlow,sans-serif;font-weight:600;font-size:15px;color:#bdbdbd}
 .menu-btn{width:44px;height:44px;border:0;background:#1d1d1d;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer}
@@ -121,14 +130,20 @@ h1 .arw{display:block;margin:0 0 .22em}
 .btn{white-space:nowrap}
 .proto{margin:0;background:#ffd400;color:#000;font-size:14px;font-weight:600;padding:8px clamp(16px,4vw,56px)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (max-width:760px){.top nav.main{display:none}.brand span{display:none}}
+@media (max-width:760px){.top nav.main{display:none}.dept{display:none}}
 @media (max-width:600px){.hero .txt{min-height:0}}
 </style>
 </head>
 <body>
 <div class="stick"><p class="proto" role="note">Prototype de refonte d'icn.heaj.be · document de travail, pas le site officiel</p>
 <header class="top pad">
-  <a class="brand" href="#accueil"><img src="img/logo-heaj-blanc.png" alt="Haute École Albert Jacquard, toutes les formations"><span>Département ICN</span></a>
+  <div class="brandwrap"><a class="brand" href="#accueil"><img src="img/logo-heaj-blanc.png" alt="Haute École Albert Jacquard, accueil du département ICN"></a>
+    <div class="dept"><button type="button" class="dept-btn" aria-expanded="false" aria-controls="dept-list">Département ICN<svg aria-hidden="true" viewBox="0 0 12 8"><path d="M1 1.5l5 5 5-5"/></svg></button>
+      <ul id="dept-list" class="dept-list" hidden>
+        <li><a href="#accueil" aria-current="true">Industries Créatives &amp; Numériques</a></li>
+        <li><a href="https://www.heaj.be/fr/formations/#pedagogie">Pédagogie &amp; Paramédical</a></li>
+        <li><a href="https://www.heaj.be/fr/formations/#economie">Entreprise &amp; Communication</a></li>
+      </ul></div></div>
   <div style="display:flex;align-items:center;gap:22px">
     <nav class="main" aria-label="Navigation principale">
       <a href="#accueil" data-nav="formations">Études</a><a href="#campus" data-nav="campus">Campus</a>
@@ -534,6 +549,16 @@ render(false);
   document.addEventListener('focusout', e => { const el = host(e.target); if (el) stop(el); });
   // Écrans tactiles (pas de survol) : défilement lent automatique
   if (matchMedia('(hover: none)').matches && !still.matches) setInterval(() => document.querySelectorAll('.slides').forEach(step), 2200);
+})();
+
+// Sélecteur de département (en-tête)
+(() => {
+  const btn = document.querySelector('.dept-btn'), list = document.getElementById('dept-list');
+  const set = open => { btn.setAttribute('aria-expanded', open); list.hidden = !open; };
+  btn.addEventListener('click', e => { e.stopPropagation(); set(list.hidden); });
+  list.addEventListener('click', () => set(false));
+  document.addEventListener('click', e => { if (!e.target.closest('.dept')) set(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !list.hidden) { set(false); btn.focus(); } });
 })();
 </script>
 </body>
