@@ -136,7 +136,8 @@ h1 .arw{display:block;margin:0 0 .22em}
 .hero .txt{flex:1 1 520px;padding-top:40px;padding-bottom:56px;display:flex;flex-direction:column;justify-content:flex-end;gap:16px;min-height:440px}
 .hero figure{flex:1 1 520px;margin:0;position:relative;min-height:320px}
 .hero-video{background:#000}.hero-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.hv-play{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 20px 12px 12px;background:#000;color:#fff;font-weight:700;font-size:15px;text-decoration:none;min-height:44px}.hv-play:hover .hv-ico,.hv-play:focus-visible .hv-ico{background:#fff;color:#000}.hv-ico{display:grid;place-items:center;width:40px;height:40px;background:#f26532;color:#fff}
+.hero-video::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}.hero-video:has(iframe)::after{display:none}
+.hv-play{position:absolute;z-index:1;left:clamp(16px,2.5vw,32px);bottom:clamp(16px,2.5vw,32px);display:flex;align-items:center;gap:12px;padding:0;background:none;text-shadow:0 1px 6px rgba(0,0,0,.6);color:#fff;font-weight:700;font-size:15px;text-decoration:none;min-height:44px}.hv-play:hover .hv-ico,.hv-play:focus-visible .hv-ico{background:#fff;color:#000}.hv-ico{display:grid;place-items:center;width:40px;height:40px;background:#f26532;color:#fff}
 .hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cap{position:absolute;right:0;bottom:0;background:#000;color:#fff;font-size:13px;padding:6px 10px}
 .crumb{font-size:15px;font-weight:500;display:flex;flex-wrap:wrap;gap:6px}
