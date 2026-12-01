@@ -533,7 +533,7 @@ function campus() {
 // menu : toutes les formations, par rythme
 const menu = document.getElementById('menu'), mbtn = document.querySelector('.menu-btn');
 const SUB = '<svg class="sub" aria-hidden="true" viewBox="0 0 203.4 203.2"><rect x="50.8" y="-.6" width="70" height="172.5" transform="translate(-35.5 85.9) rotate(-45)"/><polygon points="0 132 132.2 132 132.2 0 203.4 .4 203.4 203.2 .6 203.2 0 132"/></svg>';
-const li = (f, cls='', lab='') => `<li class="${cls}"><a href="#${f.slug}" style="--c:${f.bg};--t:${f.fg}"><b>${cls === 'opt' ? SUB : ''}${esc(f.menuName || f.name)}</b><small>${esc(lab || (f.kind + ' · ' + f.place.replace(/,\s*\d+\s*soirées.*$/, '').replace(/^Namur,.*$/, 'Namur')))}</small></a></li>`;
+const li = (f, cls='', lab='') => `<li class="${cls}"><a href="#${f.slug}" style="--c:${f.bg};--t:${f.fg}"><b>${cls === 'opt' ? SUB : ''}${esc(f.menuName || f.name)}</b><small>${esc(lab || (f.kind + ' · ' + f.place.replace(/,\s*\d+\s*soirées.*$/, '').replace(/^Namur,.*$/, 'Namur').replace(/^Gembloux,.*$/, 'Gembloux (HECh)')))}</small></a></li>`;
 menu.innerHTML = `<h2>Cours de jour</h2><ul>${li(TG, '', 'Bachelier · 1re année commune, puis 6 options')}${TG_OPTIONS.map(s => li(BY[s], 'opt', 'Option du bachelier en Techniques graphiques')).join('')}${CATALOG.filter(e => e.track === 'jour' && e !== TG).map(e => li(e)).join('')}</ul>
   <h2>Horaire décalé</h2><ul>${CATALOG.filter(e => e.track === 'decale').map(e => li(e)).join('')}</ul>`;
 const setMenu = on => { menu.classList.toggle('open', on); mbtn.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; };
