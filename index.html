@@ -443,7 +443,7 @@ function formation(f) {
     <div><small>Diplôme</small><p>${esc(f.kind)}</p></div><div><small>Rythme</small><p>${esc(f.trackLabel)}</p></div>
     <div><small>Lieu</small><p>${esc(f.bandPlace || f.place)}</p></div><div><small>Admission</small><p><a href="${esc((ADMISSION[f.slug] || ADMISSION._).u)}" style="color:#fff">${esc((ADMISSION[f.slug] || ADMISSION._).t)}</a></p></div>
   </section>
-  <section class="pad band" style="display:flex;flex-wrap:wrap;gap:48px">
+  <section class="pad band" style="display:flex;flex-wrap:wrap;gap:48px${(f.gallery || []).length ? ';padding-bottom:32px' : ''}">
     <div style="flex:3 1 560px"><h2 class="h2">${esc(f.intro.title)}</h2>${ps(f.intro.paras)}
       <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">${(f.intro.links || []).map(l => `<a class="btn btn-red" href="${esc(l.url)}">${esc(l.label)}</a>`).join('')}</div></div>
     <aside style="flex:1 1 280px;display:flex;flex-direction:column;gap:12px">
