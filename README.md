@@ -1,2 +1,6 @@
-# icn
-icn website redesign
+# Prototype icn.heaj.be
+
+Prototype de refonte du site du département Industries Créatives & Numériques (ICN) de la HEAJ.
+Document de travail, pas le site officiel.
+
+Version en ligne : https://valeriegerard.github.io/icn/
