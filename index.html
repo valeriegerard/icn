@@ -475,11 +475,11 @@ function campus() {
       <p style="margin:22px 0 10px;font-size:14px;font-weight:600;color:#4a4a4a">Formations sur ce site</p>
       <div style="display:flex;flex-wrap:wrap;gap:8px">${c.slugs.map(s => all[s]).map(f => `<a href="#${f.slug}" style="text-decoration:none;background:${f.bg};color:${f.fg};padding:9px 12px;font-weight:600;font-size:15px">${esc(f.name)}</a>`).join('')}</div>`;
   return `<section class="pad" style="background:#000;color:#fff;padding-top:64px;padding-bottom:56px">
-    <h1 class="cond" style="margin:0;font-weight:800;text-transform:uppercase;font-size:clamp(30px,5.4vw,84px);line-height:1.1"><svg class="arw" aria-hidden="true" viewBox="0 0 203.4 203.2"><rect x="50.8" y="-.6" width="70" height="172.5" transform="translate(-35.5 85.9) rotate(-45)"/><polygon points="0 132 132.2 132 132.2 0 203.4 .4 203.4 203.2 .6 203.2 0 132"/></svg>Campus <span style="color:#ff2020">ICN</span></h1>
+    <h1 class="cond" style="margin:0;font-weight:800;text-transform:uppercase;font-size:clamp(30px,5.4vw,84px);line-height:1.1">Campus <span style="color:#ff2020">ICN</span></h1>
     <p style="margin:24px 0 0;font-size:20px;line-height:1.5;max-width:760px;color:#e6e6e6">Où se donnent les cours du département ICN : trois lieux et une plateforme en ligne.</p>
   </section>
   <div class="filterbar pad">
-    <p class="fb-title"><svg class="fb-arw" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v16M5 12l7 7 7-7"/></svg>Filtrer les lieux</p>
+    <p class="fb-title"><svg class="fb-brand" aria-hidden="true" viewBox="0 0 203.4 203.2"><rect x="50.8" y="-.6" width="70" height="172.5" transform="translate(-35.5 85.9) rotate(-45)"/><polygon points="0 132 132.2 132 132.2 0 203.4 .4 203.4 203.2 .6 203.2 0 132"/></svg>Filtrer les lieux</p>
     <div class="filters" role="group" aria-label="Filtrer les lieux"><div>${[['tous','Tous'],['cadets','Namur'],['en-ligne','En ligne'],['gembloux','Gembloux'],['ulb','Bruxelles']].map(([v, l]) => `<button type="button" class="chip" data-f="campus" data-v="${v}" aria-pressed="${state.campus === v}">${l}</button>`).join('')}</div></div>
   </div>
   ${['cadets','en-ligne'].filter(show).map(id => CAMPUS.find(c => c.id === id)).map((c, i) => `<section id="${c.id}" class="pad band" style="display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start;${i % 2 ? 'background:#f2f2f2' : ''}">
