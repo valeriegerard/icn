@@ -431,7 +431,7 @@ function formation(f) {
   return `<section class="hero" style="background:${f.bg};color:${f.fg}">
     <div class="txt pad">
       <div style="display:flex;align-items:center;gap:16px;margin:0 0 14px"><svg class="arw" style="fill:currentColor;display:block;width:calc(clamp(30px,4.6vw,72px)*.72);height:calc(clamp(30px,4.6vw,72px)*.72);margin:0;flex:none" aria-hidden="true" viewBox="0 0 203.4 203.2"><rect x="50.8" y="-.6" width="70" height="172.5" transform="translate(-35.5 85.9) rotate(-45)"/><polygon points="0 132 132.2 132 132.2 0 203.4 .4 203.4 203.2 .6 203.2 0 132"/></svg>
-      <nav class="crumb" aria-label="Fil d'Ariane"><a href="#accueil">ICN</a>${f.tg ? `<span aria-hidden="true">›</span><a href="#techniques-graphiques">Techniques graphiques</a>` : ''}</nav></div>
+      <nav class="crumb" aria-label="Fil d'Ariane"><a href="#accueil">ICN</a>${f.tg ? `<span aria-hidden="true">›</span><a href="#techniques-graphiques">Bac. Techniques graphiques</a>` : ''}</nav></div>
       <div style="margin-top:auto" aria-hidden="true"></div>
       ${f.hideDiploma ? '' : `<p style="margin:0;font-size:19px;font-weight:600">${esc(f.heroDiploma || f.diploma)}</p>`}
       <h1 class="cond" style="margin:0;font-weight:800;text-transform:uppercase;font-size:clamp(30px,4.6vw,72px);line-height:1.1">${esc(f.name)}</h1>
