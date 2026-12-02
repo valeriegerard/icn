@@ -360,7 +360,6 @@ const DATA = [{"code":"VFX","slug":"vfx","name":"Effets spéciaux 3D","kind":"Ba
 const app = document.getElementById('app');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const BY = Object.fromEntries(DATA.map(f => [f.slug, f]));
-BY['jv'].hideDiploma = true;
 BY['indiegames'].intro.title = 'Indie Games dans les grandes lignes';
 BY['vfx'].intro.title = 'VFX dans les grandes lignes';
 BY['medea'].intro.title = 'MéDeA dans les grandes lignes';
@@ -372,9 +371,6 @@ BY['vfx'].intro.links = (BY['vfx'].intro.links || []).filter(l => l.label !== 'R
 BY['vfx'].intro.links.forEach(l => { if (l.label === 'Voir nos films') l.label = 'Nos films sur YouTube'; });
 BY['com-graph'].menuName = 'Communication graphique pub.';
 BY['createch'].heroDiploma = 'Bachelier en Techniques graphiques';
-BY['green-pack'].hideDiploma = true;
-BY['indiegames'].hideDiploma = true;
-BY['transmedia'].hideDiploma = true;
 BY['createch'].thumb = 'img/etu/createch-vignette.webp';
 Object.assign(BY['createch'], { hero:'img/etu/createch-vignette.webp', heroAlt:'Étudiante dessinant sur une tablette graphique', heroCredit:'© Lansbergen Bastien' });
 BY['vfx'].bg = '#f26532';  // orange officiel icn.heaj.be
